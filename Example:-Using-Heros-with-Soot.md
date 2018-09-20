@@ -6,7 +6,7 @@ This page is an example of using the Heros' IFDS solver with Soot. It was writte
 ## Heros SceneTransformer class to load into Soot wjtp
 
 In order to add an analysis, like Heros, to a whole-program pack in Soot, it must be implemented a class that extends [SceneTransformer](https://soot-build.cs.uni-paderborn.de/public/origin/develop/soot/soot-develop/jdoc/soot/SceneTransformer.html). The following is a simple example using example [IFDSReachingDefinitions](https://soot-build.cs.uni-paderborn.de/public/origin/develop/soot/soot-develop/jdoc/soot/jimple/toolkits/ide/exampleproblems/IFDSReachingDefinitions.html) found in Soot. IFDSReachingDefinitions was a quickly written example that is not necessarily kept up to date in Soot, and it may require corrections to properly handle special edges (usually related to Thread.run) added to the call graph by newer versions of Soot.
-```
+```java
 // Subclass of SceneTransformer to run Heros IFDS solver in Soot's "wjtp" pack
 public class IFDSDataFlowTransformer extends SceneTransformer {
     @Override
@@ -29,7 +29,7 @@ public class IFDSDataFlowTransformer extends SceneTransformer {
 ```
 ## Setup and Run Heros in Soot
 Soot must be run with the whole-program option enabled with using Heros. Here, Soot is configured to run in whole-program mode and construct a call-graph using SPARK.
-```
+```java
         // Set Soot's internal classpath
         Options.v().set_soot_classpath(classpath);
 
@@ -62,11 +62,11 @@ Soot must be run with the whole-program option enabled with using Heros. Here, S
         Scene.v().setEntryPoints(entryPoints);
 ```
 Next, an instance of the Heros analysis class above is added to the Soot Whole-Jimple Transform Pack (wjtp). Note that the name I used here, "wjtp.herosifds", must begin with "wjtp.", but the rest is arbitrarily chosen; You can use whatever name you want after "wjtp.".
-```
+```java
         PackManager.v().getPack("wjtp").add(new Transform("wjtp.herosifds", new IFDSDataFlowTransformer()));
 ```
 Finally, execute Soot
-```
+```java
         soot.Main.main();
 ```
 This example does not include any code to work with the IFDS solution provided by Heros, and such code can be added in several places, including at the end of the "IFDSDataFlowTransformer" class above.
