@@ -1,4 +1,3 @@
-# Example: Using Heros with Soot
 This page is an example of using the Heros' IFDS solver with Soot. It was written using Soot v. 3.1.0 and Heros v. 1.0.1.
 
 ## Overview
