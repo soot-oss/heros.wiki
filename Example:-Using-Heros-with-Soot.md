@@ -7,6 +7,21 @@ This page is an example of using the Heros' IFDS solver with Soot. It was writte
 
 In order to add an analysis, like Heros, to a whole-program pack in Soot, it must be implemented as a class that extends [SceneTransformer](https://soot-build.cs.uni-paderborn.de/public/origin/develop/soot/soot-develop/jdoc/soot/SceneTransformer.html). The following is a simple example using [IFDSReachingDefinitions](https://soot-build.cs.uni-paderborn.de/public/origin/develop/soot/soot-develop/jdoc/soot/jimple/toolkits/ide/exampleproblems/IFDSReachingDefinitions.html) found in Soot. IFDSReachingDefinitions was a quickly written example that is not necessarily kept up to date in Soot, and it may require corrections to properly handle special edges (usually related to Thread.run) added to the call graph by newer versions of Soot.
 ```java
+import java.util.Map;
+import java.util.Set;
+
+import heros.IFDSTabulationProblem;
+import heros.InterproceduralCFG;
+import heros.solver.IFDSSolver;
+import soot.SceneTransformer;
+import soot.SootMethod;
+import soot.Unit;
+import soot.Value;
+import soot.jimple.DefinitionStmt;
+import soot.jimple.toolkits.ide.exampleproblems.IFDSReachingDefinitions;
+import soot.jimple.toolkits.ide.icfg.JimpleBasedInterproceduralCFG;
+import soot.toolkits.scalar.Pair;
+
 // Subclass of SceneTransformer to run Heros IFDS solver in Soot's "wjtp" pack
 public class IFDSDataFlowTransformer extends SceneTransformer {
     @Override
