@@ -5,7 +5,7 @@ This page is an example of using the Heros' IFDS solver with Soot. It was writte
 
 ## Heros SceneTransformer class to load into Soot wjtp
 
-In order to add an analysis, like Heros, to a whole-program pack in Soot, it must be implemented as a class that extends [SceneTransformer](https://soot-build.cs.uni-paderborn.de/public/origin/develop/soot/soot-develop/jdoc/soot/SceneTransformer.html). The following is a simple example using [IFDSReachingDefinitions](https://soot-build.cs.uni-paderborn.de/public/origin/develop/soot/soot-develop/jdoc/soot/jimple/toolkits/ide/exampleproblems/IFDSReachingDefinitions.html) found in Soot. IFDSReachingDefinitions was a quickly written example that is not necessarily kept up to date in Soot, and it may require corrections to properly handle special edges (usually related to Thread.run) added to the call graph by newer versions of Soot.
+In order to add an analysis, like Heros, to a whole-program pack in Soot, it must be implemented as a class that extends [SceneTransformer](https://soot-build.cs.uni-paderborn.de/public/origin/develop/soot/soot-develop/jdoc/soot/SceneTransformer.html). The following is a simple example using [IFDSReachingDefinitions](https://soot-build.cs.uni-paderborn.de/public/origin/develop/soot/soot-develop/jdoc/soot/jimple/toolkits/ide/exampleproblems/IFDSReachingDefinitions.html) found in Soot. IFDSReachingDefinitions is a simple toy example, do not use it for empirical studies! [This here](https://github.com/pass518224/libericc/blob/master/src/main/java/libericc/relation/IFDSProblem.java) is a good example of a more elaborate IFDS instance.
 ```java
 import java.util.Map;
 import java.util.Set;
